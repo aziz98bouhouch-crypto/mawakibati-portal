@@ -520,11 +520,13 @@ html.dark .subcard{background:var(--mwk-surface);border-color:var(--mwk-border)}
 .hwcard.state-soon{border-inline-start-color:#f59e0b}
 .hwcard.state-wait{border-inline-start-color:#7c3aed}
 .hwcard.state-done{border-inline-start-color:#16a34a}
+.hwcard.state-missed{border-inline-start-color:#94a3b8;background:var(--mwk-surface2)}
 html.dark .hwcard{background:var(--mwk-surface);border-color:var(--mwk-border);border-inline-start-color:var(--mwk-border)}
 html.dark .hwcard.state-late{border-inline-start-color:#f87171}
 html.dark .hwcard.state-soon{border-inline-start-color:#fbbf24}
 html.dark .hwcard.state-wait{border-inline-start-color:#a78bfa}
 html.dark .hwcard.state-done{border-inline-start-color:#34d399}
+html.dark .hwcard.state-missed{background:var(--mwk-surface2);border-inline-start-color:#64748b}
 .hwctop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hwsubj{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--mwk-surface2);color:var(--mwk-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
 .hwstat{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--mwk-surface2);color:var(--mwk-ink2)}
@@ -532,12 +534,15 @@ html.dark .hwcard.state-done{border-inline-start-color:#34d399}
 .hwstat.soon{background:var(--st-ok-bg);color:var(--st-ok-fg)}
 .hwstat.ok{background:var(--st-ex-bg);color:var(--st-ex-fg)}
 .hwstat.wait{background:var(--st-good-bg);color:var(--st-good-fg)}
+.hwstat.missed{background:var(--mwk-surface2);color:var(--mwk-ink2);border:1px solid var(--mwk-border)}
 .hwtitle{font-size:14px;font-weight:800;line-height:1.55;color:var(--mwk-ink)}
 .hwmeta{font-size:11.5px;color:var(--mwk-ink2)}
 .hwcard .hwsub{margin:2px 0 0;padding:0}
 .hwcard .hwsend{width:100%;font-size:12.5px;font-weight:800;padding:9px 12px;border-radius:12px;background:var(--mwk-surface2);border:1px solid var(--mwk-border);color:var(--mwk-primary)}
 html.dark .hwcard .hwsend{background:var(--mwk-surface2);border-color:var(--mwk-border);color:#c4b5fd}
 .hwcard .hwpanel{margin-top:6px}
+.hwexpired{display:flex;align-items:flex-start;gap:8px;background:var(--mwk-surface);border:1px dashed var(--mwk-border);border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700;line-height:1.8;color:var(--mwk-ink2)}
+.hwexpired .hwexp-ic{flex:none;font-size:13px;line-height:1.6}
 /* تطوّري */
 .kpi b{font-size:19px}
 .vbest>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px}
@@ -561,10 +566,24 @@ html.dark .hwcard .hwsend{background:var(--mwk-surface2);border-color:var(--mwk-
 html.dark .tile{background:var(--mwk-surface2);border-color:var(--mwk-border)}
 html.dark .tile b{color:var(--mwk-ink)}
 /* إعلان الأستاذ */
-#vnote{border-inline-start:4px solid #f59e0b;background:#fffaf0;border-radius:16px;padding:12px 14px}
+#vnote{border-inline-start:4px solid #f59e0b;background:#fffaf0;border-radius:18px;padding:12px 14px}
 html.dark #vnote{background:#2a2214;border-color:#f59e0b}
-#vnote h3{font-size:12.5px;color:#92400e;margin:0 0 4px}
-html.dark #vnote h3{color:#fcd34d}
+.notehead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.noteicon{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#fde68a;color:#92400e}
+.noteicon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vnote .notehead h3{margin:0;font-size:13px;font-weight:800;color:#92400e}
+.notecount{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;background:#fde68a;color:#92400e}
+.notelist{display:grid;gap:8px}
+.noteitem{background:rgba(255,255,255,.68);border:1px solid #fde68a;border-radius:13px;padding:9px 11px}
+.notetop{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.notescope{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fef3c7;color:#92400e}
+.notetext{font-size:13px;line-height:1.85;color:#78350f;white-space:pre-line;overflow-wrap:anywhere;word-break:break-word}
+html.dark .noteicon{background:#78350f;color:#fcd34d}
+html.dark #vnote .notehead h3{color:#fcd34d}
+html.dark .notecount{background:#78350f;color:#fcd34d}
+html.dark .noteitem{background:rgba(255,255,255,.05);border-color:#78350f}
+html.dark .notescope{background:#78350f;color:#fde68a}
+html.dark .notetext{color:#fde68a}
 @media(max-width:400px){.submark{width:56px;font-size:17px}.hwtitle{font-size:13.5px}}
 @media print{
 #vsubCards,#vbeh,#vbehHead,#vpartnb{display:none!important}
@@ -1054,10 +1073,13 @@ if(ST.D&&Object.prototype.toString.call(ST.D.note)==='[object Array]'){for(var i
 if(!list.length&&ST.META&&ST.META.note){var lt=String(ST.META.note).trim();if(lt)list.push({t:lt,sc:'all'});}
 if(!list.length){el.innerHTML='';el.style.display='none';return;}
 var scName={all:'إعلان عام',level:'إعلان المستوى','class':'إعلان القسم'};
-var h="<h3>إعلانات الأستاذ</h3>";
-for(var j=0;j<list.length;j++){h+="<div style='margin-top:"+(j?"8":"4")+"px'><div style='font-size:11px;font-weight:700;opacity:.75'>"+esc(scName[list[j].sc]||scName.all)+"</div><div style='font-size:13px;line-height:1.8'>"+esc(list[j].t)+"</div></div>";}
+var h="<div class='notehead'><span class='noteicon' aria-hidden='true'><svg viewBox='0 0 24 24'><path d='M3 11l18-5v12L3 13v-2z'/><path d='M11.6 16.8a3 3 0 1 1-5.8-1.6'/></svg></span><h3>إعلانات الأستاذ</h3><span class='notecount'>"+list.length+"</span></div><div class='notelist'>";
+for(var j=0;j<list.length;j++){h+="<div class='noteitem'><div class='notetop'><span class='notescope'>"+esc(scName[list[j].sc]||scName.all)+"</span></div><div class='notetext'>"+esc(list[j].t)+"</div></div>";}
+h+="</div>";
 el.innerHTML=h;el.style.display='block';}
-function hwPend(){return ((ST.D&&ST.D.hw)||[]).filter(function(h){return !h.sub})}
+function hwExpired(d){if(!d)return false;var t=new Date(String(d)+"T23:59:59");if(isNaN(t.getTime()))return false;return (Date.now()-t.getTime())>86400000}
+function hwById(id){var l=(ST.D&&ST.D.hw)||[];for(var i=0;i<l.length;i++){if(String(l[i].i)===String(id))return l[i]}return null}
+function hwPend(){return ((ST.D&&ST.D.hw)||[]).filter(function(h){return !h.sub&&h.st!=="pending"&&!hwExpired(h.d)})}
 function paintHwDot(){var dot=$x('dot-hw');if(!dot)return;var n=hwPend().length;if(n){dot.textContent=n>9?'9+':String(n);dot.style.display='inline-flex'}else{dot.textContent='';dot.style.display='none'}}
 var PDAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function slotRange(t){var p=String(t||'').split(/[–-]/);function mn(x){var s=String(x||'').split(':');return (parseInt(s[0],10)||0)*60+(parseInt(s[1],10)||0)}return {a:mn(p[0]),b:(p.length>1&&p[1])?mn(p[1]):mn(p[0])+60}}
@@ -1067,7 +1089,7 @@ function show(changed,prev){
   $x("vname").textContent=ST.D.name||"متعلم";
   paintMeta();
   renderGrades();renderWarn();renderSchedStats();renderHw();renderSched();renderSup();renderEvo();renderLessonChips();renderLessons();renderContact();renderGame();
-  if(changed){var nhw=(ST.D.hw||[]).filter(function(h){return !h.sub}).length;notify("مستجدات في بوابة نقطتي","علامات أو واجبات جديدة — الواجبات المعلّقة: "+nhw);paintHwDot()}
+  if(changed){var nhw=hwPend().length;notify("مستجدات في بوابة نقطتي","علامات أو واجبات جديدة — الواجبات المعلّقة: "+nhw);paintHwDot()}
   startPoll();
 }
 function srow(l,v,cls){return "<div class='sr'><span>"+esc(l)+"</span><b class='"+(cls||"")+"'>"+esc(v)+"</b></div>"}
@@ -1299,6 +1321,7 @@ S.hwPaint=function(id){
 };
 S.hwSubmit=function(id){
   if(HWBUSY[id])return;
+  var it=hwById(id);if(it&&hwExpired(it.d)){renderHw();return;}
   var list=(HWDRAFT[id]||[]).slice();
   if(!list.length)return;
   var msg=$x("hwm_"+id);
@@ -1327,13 +1350,18 @@ S.hwSubmit=function(id){
 };
 function renderHw(){
   var hw=(ST.D.hw||[]).slice().sort(function(a,b){return String(a.d||"9999").localeCompare(String(b.d||"9999"))});
-  var pend=hw.filter(function(h){return !h.sub&&h.st!=="pending"});
+  var pend=hw.filter(function(h){return !h.sub&&h.st!=="pending"&&!hwExpired(h.d)});
   var lateN=0;pend.forEach(function(h){var c=fmtCd(h.d);if(c&&c.cl==="late")lateN++});
+  var missedN=hw.filter(function(h){return !h.sub&&h.st!=="pending"&&!hwSentOf(h.i)&&hwExpired(h.d)}).length;
   var sum=$x("vhwsum");
   if(sum){
     if(!hw.length){sum.className="hwsum";sum.textContent=""}
-    else if(!pend.length){sum.className="hwsum on good";sum.textContent="لا واجب معلّق — كل ما أعلنه الأستاذ مُسلَّم"}
-    else{sum.className="hwsum on"+(lateN?" warn":"");sum.textContent="عليك "+arCount(pend.length,"واجب","واجبات","واجبين")+" غير مُسلَّم"+(lateN?(" — منها "+arCount(lateN,"واجب متأخر","واجبات متأخرة","واجبين متأخرين")):"")}
+    else if(!pend.length&&!missedN){sum.className="hwsum on good";sum.textContent="لا واجب معلّق — كل ما أعلنه الأستاذ مُسلَّم"}
+    else{
+      var stxt=pend.length?("عليك "+arCount(pend.length,"واجب","واجبات","واجبين")+" غير مُسلَّم"+(lateN?(" — منها "+arCount(lateN,"واجب متأخر","واجبات متأخرة","واجبين متأخرين")):"")):"";
+      if(missedN)stxt+=(stxt?" · ":"")+arCount(missedN,"واجب فات موعد تقديمه","واجبات فات موعد تقديمها","واجبين فات موعد تقديمهما");
+      sum.className="hwsum on"+(pend.length?" warn":"");sum.textContent=stxt;
+    }
   }
   var canSend=hwCanSend();
   var buckets={};
@@ -1342,16 +1370,20 @@ function renderHw(){
     var waiting=h.st==="pending";
     var local=hwSentOf(h.i);
     var cd=done?{tx:"مسلَّم",cl:"ok"}:fmtCd(h.d);
-    var grp=done?"done":((waiting||local)?"wait":((cd&&cd.cl==="late")?"late":((cd&&cd.tx==="اليوم")?"today":"upcoming")));
-    var cls=done?"done":(waiting||local?"wait":((cd&&cd.cl)||"upcoming"));
+    var expired=!done&&!waiting&&!local&&hwExpired(h.d);
+    var grp=done?"done":((waiting||local)?"wait":(expired?"missed":((cd&&cd.cl==="late")?"late":((cd&&cd.tx==="اليوم")?"today":"upcoming"))));
+    var cls=done?"done":(waiting||local?"wait":(expired?"missed":((cd&&cd.cl)||"upcoming")));
+    var statTx=done?"مسلَّم":(expired?"انتهى الموعد":(cd?cd.tx:"—"));
+    var statCl=done?"ok":((waiting||local)?"wait":(expired?"missed":((cd&&cd.cl)||"plain")));
     var out="<div class='hwcard state-"+cls+"'>";
-    out+="<div class='hwctop'><span class='hwsubj'>"+esc(h.s||"واجب")+"</span><span class='hwstat "+(done?"ok":((waiting||local)?"wait":((cd&&cd.cl)||"plain")))+"'>"+esc(done?"مسلَّم":(cd?cd.tx:"—"))+"</span></div>";
+    out+="<div class='hwctop'><span class='hwsubj'>"+esc(h.s||"واجب")+"</span><span class='hwstat "+statCl+"'>"+esc(statTx)+"</span></div>";
     out+="<b class='hwtitle'>"+esc(h.t||"واجب")+"</b>";
     if(h.d)out+="<div class='hwmeta'>تاريخ التسليم: <span dir='ltr'>"+esc(h.d)+"</span></div>";
     out+="<div class='hwsub'>";
     if(done)out+="<span class='hwdone'>✓ أنجزته واعتمده الأستاذ</span>";
     else if(waiting)out+="<span class='hwwait'>📷 أُرسل — بانتظار تأكيد الأستاذ وإضافة النقطة</span>";
-    else if(local)out+="<span class='hwwait'>📷 أُرسل — بانتظار التأكيد</span><div style='margin-top:6px'><button type='button' class='hwsend' data-hwtoggle='"+h.i+"' style='background:#fff;color:#1d4ed8;font-size:11.5px;padding:4px 9px'>إعادة الإرسال / إضافة صورة</button></div>";
+    else if(local){out+="<span class='hwwait'>📷 أُرسل — بانتظار التأكيد</span>";if(!hwExpired(h.d))out+="<div style='margin-top:6px'><button type='button' class='hwsend' data-hwtoggle='"+h.i+"' style='background:#fff;color:#1d4ed8;font-size:11.5px;padding:4px 9px'>إعادة الإرسال / إضافة صورة</button></div>";}
+    else if(expired)out+="<div class='hwexpired'><span class='hwexp-ic' aria-hidden='true'>🔒</span><span>انتهى موعد تقديم هذا الواجب — فاتتك فرصة الإرسال، ولم يعد التصوير متاحًا.</span></div>";
     else if(h.i&&canSend){
       out+="<button type='button' class='hwsend' data-hwtoggle='"+h.i+"'>📷 صوّر تمرينك المنجز وأرسله</button>";
       out+="<div class='hwpanel' id='hwp_"+h.i+"' style='display:none'>";
@@ -1368,7 +1400,7 @@ function renderHw(){
     out+="</div></div>";
     (buckets[grp]=buckets[grp]||[]).push(out);
   });
-  var groups=[{k:"late",t:"متأخر"},{k:"today",t:"اليوم"},{k:"wait",t:"بانتظار التأكيد"},{k:"upcoming",t:"قادم"},{k:"done",t:"مسلَّم"}],body="";
+  var groups=[{k:"late",t:"متأخر"},{k:"missed",t:"فات موعد التقديم"},{k:"today",t:"اليوم"},{k:"wait",t:"بانتظار التأكيد"},{k:"upcoming",t:"قادم"},{k:"done",t:"مسلَّم"}],body="";
   groups.forEach(function(gr){var list=buckets[gr.k];if(!list||!list.length)return;body+="<div class='hwgroup'><div class='hwgroup-h'><span>"+gr.t+"</span><span class='hwgroup-n'>"+list.length+"</span></div>"+list.join("")+"</div>"});
   $x("vhw").innerHTML=body||"<div class='none'>لا توجد واجبات معلنة</div>";
   paintHwDot();
